@@ -20,8 +20,15 @@ class Tracker():
 
     ## runs on webcam
     def run_keypoint_on_webcam(self, source, conf):
-        results = self.model.track(source=source, stream=True, show=True, tracker="ocsort.yaml", conf=conf)
-        return results
+        cap = cv2.VideoCapture(source)
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080)
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            yield self.model.track(frame, persist=True, tracker="ocsort.yaml", conf=conf)[0]
+           
 
 
 
