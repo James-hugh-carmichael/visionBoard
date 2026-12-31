@@ -20,7 +20,7 @@ class Tracker():
 
     ## runs on webcam
     def run_keypoint_on_webcam(self, source, conf):
-        results = self.model.track(source=source, show=True, tracker="ocsort.yaml", conf=conf)
+        results = self.model.track(source=source, stream=True, show=True, tracker="ocsort.yaml", conf=conf)
         return results
 
 
