@@ -23,10 +23,11 @@ def pipeline(mode):
                 cur[i] = keypoints[i]
                 
             lastFrames.append(cur)
-            gesture = DetectGesture(lastFrames[-1][0])
-            action = gesture.get_action()
-            if action:
-                cv.putText(annotated_frame, action, (40, 40), cv.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 0), 2)
+            if cur:
+                gesture = DetectGesture(lastFrames[-1][0])
+                action = gesture.get_action()
+                if action:
+                    cv.putText(annotated_frame, action, (40, 40), cv.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 0), 2)
             cv.imshow("guitar gesture board", annotated_frame)
             cv.waitKey(1)
 
