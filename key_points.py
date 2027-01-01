@@ -27,7 +27,7 @@ class Tracker():
             ok, frame = cap.read()
             if not ok:
                 break
-            yield self.model.track(frame, persist=True, tracker="ocsort.yaml", conf=conf)[0]
+            yield self.model.track(frame, persist=True, tracker="deepocsort.yaml", conf=conf)[0]
            
 
 
