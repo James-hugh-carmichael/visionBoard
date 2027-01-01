@@ -1,2 +1,3 @@
 # visionBoard
-building a guitar pedal board controlled by gestures
+Work in progress for my dissertation
+

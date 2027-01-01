@@ -1,5 +1,11 @@
 from tcn import compiled_tcn, tcn_full_summary
 import json
+
+
+"""
+A TCN (temporal convolutional network class) that will analyse keypoints over a period of time
+Will need to be trained with videos of me kicking etc
+"""
 class TCN():
     def __init__(self, x_train, y_train, x_val, y_val, x_test, y_test, file_name):
         self.model = compiled_tcn(
